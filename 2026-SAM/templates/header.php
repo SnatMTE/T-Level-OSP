@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $page_title . " - " . $site_name; ?></title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/index.php" aria-label="ToKa home">ToKa</a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="content.php">Content</a></li>
+            <li><a href="plans.php">Plans</a></li>
+            <li><a href="book.php">Book</a></li>
+            <li><a href="community.php">Community</a></li>
+        </ul>
+    </nav>
+
+    <nav class="account-nav" aria-label="Account navigation">
+        <a href="sign-in.php">Sign In</a>
+        <a class="join-button" href="join.php">Join Free</a>
+    </nav>
+</header>
+
+<main id="main">
+    <h2><?php echo $page_title; ?></h2>
+
