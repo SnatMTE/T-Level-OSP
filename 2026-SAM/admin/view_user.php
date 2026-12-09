@@ -27,7 +27,13 @@ include __DIR__ . '/../templates/header.php';
             if ($user) {
                 echo "<h3>Viewing: " . htmlspecialchars($user['email']) . "</h3>";
                 echo "<p>User ID: " . htmlspecialchars($user['user_id']) . "</p>";
-            } else {
+            ?>
+            <form method="POST" actions="../functions/admin/process_delete_user.php">
+                <input type="hidden" name="user_id" value="<?php echo htmlspecialchars($user['user_id']); ?>">
+                <button type="submit" onclick="return confirm('Are you sure you want to delete this user?');">Delete User</button>
+            </form>
+            <?php
+                } else {
                 echo "<p>User not found.</p>";
             }
         } else {
