@@ -21,15 +21,20 @@
     </nav>
 
     <nav class="account-nav" aria-label="Account navigation">
+        <a href="search.php">Search</a>
         <?php
 if (is_logged_in()) {
     echo '<a href="account.php">Account</a>';
     echo '<a href="sign-out.php">Sign Out</a>';
+    if (is_admin()) {
+        echo '<a href="admin/index.php">Admin</a>';
+    }
 } else {
     echo '<a href="sign-in.php">Sign In</a>';
     echo '<a class="join-button" href="join.php">Join Free</a>';
 }
 ?>
+
     </nav>
 </header>
 

@@ -14,7 +14,12 @@ include __DIR__ . '/templates/header.php';
 }
     if (isset($_GET['success']) && $_GET['success'] === 'account_created') {
     echo "<p style='color: green;'>Your account has been created successfully. You are now signed in.</p>";
-    }
+    }   
+
+    if (isset($_GET['error']) && $_GET['error'] === 'access_denied') {
+    echo "<p style='color: red;'>Access denied. You do not have permission to
+    access this page.</p>";
+        }
 ?>
 
 <?php
