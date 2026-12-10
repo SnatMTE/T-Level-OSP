@@ -44,6 +44,59 @@ include __DIR__ . '/../templates/header.php';
             ?>
         </table>
     </div>
+    <div class="book-details">
+        <h3>Analytics</h3>
+        <canvas id="userRoleChart" width="400" height="200"></canvas>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            const ctx = document.getElementById('userRoleChart').getContext('2d');
+            const userRoleChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'], // Example months
+                    datasets: [{
+                        label: 'Admins',
+                        data: [5, 10, 15, 20, 25, 30, 35], // Example data for admins
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1,
+                        fill: false
+                    },
+                    {
+                        label: 'Users',
+                        data: [50, 60, 70, 80, 90, 100, 110], // Example data for users
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1,
+                        fill: false
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+        <h3>Currently PT Bookings</h3>
+        <p>
+            <ul>
+                <?php
+
+                // pt_slot_id, trainer_id, starts_at, duration, price
+
+                $stmt = $conn->prepare("SELECT * FROM pt_slots");
+                $stmt->execute();
+                $pt_slots = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+                foreach ($pt_slots as $slot) {
+                    echo "<li>PT Slot ID: " . htmlspecialchars($slot['pt_slot_id']) . ", Trainer ID: " . htmlspecialchars($slot['trainer_id']) . ", Starts At: " . htmlspecialchars($slot['starts_at']) . ", Duration: " . htmlspecialchars($slot['duration']) . ", Price: " . htmlspecialchars($slot['price']) . "</li>";
+                }
+
+                ?>
+            </ul>
+        </p>
+    </div>
 </div>
 
 
