@@ -9,6 +9,10 @@ if (!is_admin()) {
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['user_id'])) {
+    if (isset($_GET['user_id']) && $_GET['user_id'] == $_SESSION['user_id']) {
+    header("Location: ../../admin/index.php?error=cannot_delete_self");
+    exit();
+}
     $user_id = $_GET['user_id'];
 
     $stmt = $conn->prepare("DELETE FROM users WHERE user_id = ?");

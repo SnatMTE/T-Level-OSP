@@ -15,6 +15,8 @@ include __DIR__ . '/../templates/header.php';
         exit();
     }
 
+    isset($_GET['success']) && $_GET['success'] === 'user_deleted' ? print("<p style='color: green;'>User has been deleted successfully.</p>") : null;
+    isset($_GET['error']) && $_GET['error'] === 'cannot_delete_self' ? print("<p style='color: red;'>You cannot delete your own account.</p>") : null;  
 ?>
 <div class="book-container">
     <div class="book-image">
