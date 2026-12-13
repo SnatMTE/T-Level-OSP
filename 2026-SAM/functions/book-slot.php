@@ -17,13 +17,44 @@ if (!is_member()) {
 }
 
 $userId = (int) $_SESSION['user_id'];
-$slotId = $_POST['pt_slot_id'];
+$slotId = filter_var(
+    isset($_POST['pt_slot_id']) ? $_POST['pt_slot_id'] : null,
+    FILTER_VALIDATE_INT,
+    ['options' => ['min_range' => 1]]
+);
+if ($slotId === false) {
+    header('Location: /book.php?error=slot_unavailable');
+    exit();
+}
+
+$conn->beginTransaction();
+$slotStmt = $conn->prepare(
+    'SELECT pt_slot_id FROM pt_slots
+     WHERE pt_slot_id = ? AND starts_at > CURRENT_TIMESTAMP
+     FOR UPDATE'
+);
+$slotStmt->execute([$slotId]);
+if (!$slotStmt->fetchColumn()) {
+    $conn->rollBack();
+    header('Location: /book.php?error=slot_unavailable');
+    exit();
+}
+
+$activeBookingStmt = $conn->prepare(
+    "SELECT booking_id FROM bookings WHERE pt_slot_id = ? AND status <> 'cancelled' LIMIT 1"
+);
+$activeBookingStmt->execute([$slotId]);
+if ($activeBookingStmt->fetchColumn()) {
+    $conn->rollBack();
+    header('Location: /book.php?error=slot_unavailable');
+    exit();
+}
 
 $bookingStmt = $conn->prepare(
     "INSERT INTO bookings (user_id, class_session_id, pt_slot_id, status)
      VALUES (?, NULL, ?, 'booked')"
 );
 $bookingStmt->execute([$userId, $slotId]);
-
+$conn->commit();
 header('Location: /book.php?success=booking_created');
 exit();
