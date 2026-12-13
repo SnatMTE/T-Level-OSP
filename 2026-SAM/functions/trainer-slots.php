@@ -36,17 +36,41 @@ if (!$dateIsValid || $duration === false || !preg_match('/^\d{1,4}(?:\.\d{1,2})?
 }
 
 $startsAt = $date->format('Y-m-d H:i:s');
+$conn->beginTransaction();
+
+$trainerStmt = $conn->prepare("SELECT user_id FROM users WHERE user_id = ? AND role = 'trainer' FOR UPDATE");
+$trainerStmt->execute([$userId]);
+if (!$trainerStmt->fetchColumn()) {
+    $conn->rollBack();
+    header('Location: /book.php?error=access_denied');
+    exit();
+}
+
+$overlapStmt = $conn->prepare(
+    'SELECT pt_slot_id FROM pt_slots
+     WHERE trainer_id = ?
+       AND starts_at < DATE_ADD(?, INTERVAL ? MINUTE)
+       AND DATE_ADD(starts_at, INTERVAL duration MINUTE) > ?
+     LIMIT 1'
+);
+$overlapStmt->execute([$userId, $startsAt, $duration, $startsAt]);
+if ($overlapStmt->fetchColumn()) {
+    $conn->rollBack();
+    header('Location: /book.php?error=slot_conflict');
+    exit();
+}
 
 $insertSlotStmt = $conn->prepare(
     'INSERT INTO pt_slots (trainer_id, starts_at, duration, price)
      SELECT ?, ?, ?, ? WHERE ? > CURRENT_TIMESTAMP'
 );
 $insertSlotStmt->execute([$userId, $startsAt, $duration, $price, $startsAt]);
-
 if ($insertSlotStmt->rowCount() !== 1) {
+    $conn->rollBack();
     header('Location: /book.php?error=slot_in_past');
     exit();
 }
 
+$conn->commit();
 header('Location: /book.php?success=slot_created');
 exit();
