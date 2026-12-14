@@ -16,6 +16,13 @@ if (!is_member()) {
     exit();
 }
 
+$submittedToken = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
+$sessionToken = isset($_SESSION['booking_csrf_token']) ? $_SESSION['booking_csrf_token'] : '';
+if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
+    header('Location: /book.php?error=invalid_request');
+    exit();
+}
+
 $userId = (int) $_SESSION['user_id'];
 $bookingId = filter_var(
     isset($_POST['booking_id']) ? $_POST['booking_id'] : null,

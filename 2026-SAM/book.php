@@ -18,6 +18,11 @@ if (!$currentUser || !in_array($currentUser['role'], ['member', 'trainer'], true
 $userId = (int) $currentUser['user_id'];
 $role = $currentUser['role'];
 
+if (empty($_SESSION['booking_csrf_token'])) {
+    $_SESSION['booking_csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['booking_csrf_token'];
+
 $page_title = 'Personal Training';
 
 include __DIR__ . '/templates/header.php';
@@ -28,6 +33,7 @@ include __DIR__ . '/templates/header.php';
         <h3 id="availability-heading">Add availability</h3>
         <p>Add appointment times that members can book.</p>
         <form class="booking-form" method="post" action="/functions/trainer-slots.php">
+            <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
             <label for="starts_at">Date and start time</label>
             <input type="datetime-local" id="starts_at" name="starts_at" required>
             <label for="duration">Duration (minutes)</label>
@@ -106,6 +112,7 @@ include __DIR__ . '/templates/header.php';
                         <td><?php echo number_format((float) $slot['price'], 2); ?></td>
                         <td>
                             <form method="post" action="/functions/book-slot.php">
+                                <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
                                 <input type="hidden" name="pt_slot_id" value="<?php echo $slot['pt_slot_id']; ?>">
                                 <button type="submit">Book</button>
                             </form>
@@ -147,6 +154,7 @@ include __DIR__ . '/templates/header.php';
                         <td><?php echo number_format((float) $booking['price'], 2); ?></td>
                         <td>
                             <form method="post" action="/functions/cancel-booking.php">
+                                <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
                                 <input type="hidden" name="booking_id" value="<?php echo $booking['booking_id']; ?>">
                                 <button type="submit">Cancel</button>
                             </form>

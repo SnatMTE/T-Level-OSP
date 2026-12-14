@@ -16,6 +16,13 @@ if (!is_trainer()) {
     exit();
 }
 
+$submittedToken = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
+$sessionToken = isset($_SESSION['booking_csrf_token']) ? $_SESSION['booking_csrf_token'] : '';
+if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
+    header('Location: /book.php?error=invalid_request');
+    exit();
+}
+
 $userId = (int) $_SESSION['user_id'];
 $dateInput = isset($_POST['starts_at']) ? (string) $_POST['starts_at'] : '';
 $date = DateTime::createFromFormat('!Y-m-d\TH:i', $dateInput);
