@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to main content</a>
 <header class="site-header">
     <a class="brand" href="/index.php" aria-label="ToKa home">ToKa</a>
 
