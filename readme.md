@@ -13,22 +13,6 @@ Each exam solution is split into two folders:
 
 Supporting documents inside each folder are written as Markdown (`.md`) files for reference.
 
-## Included solutions
-
-### `2026-SAM` — ToKa Fitness
-
-A fitness club and personal training booking system.
-
-- Member registration, sign in/out and account settings
-- Role-based access for members, trainers and administrators
-- Personal training availability management for trainers
-- Slot booking and cancellation for members
-- Overlap validation, database transactions and CSRF protection
-- Admin dashboard with user management and analytics
-- MySQL/MariaDB database schema and test data in `toka.sql`
-
-To run it, serve the folder from a PHP web server, import `toka.sql` into a database called `toka`, update the database credentials in `config.php` if needed, and open `index.php`.
-
 ### `2024/Solution` — Riget Zoo Adventures
 
 A zoo visitor website and booking system.
